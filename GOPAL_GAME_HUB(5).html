@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="GOPAL GAME HUB by Gopal Gamer. Create, edit, preview and organize HTML games.">
+<title>GOPAL GAME HUB - By Gopal Gamer</title>
+<style>
+:root{--bg:#080d20;--panel:#111a35;--panel2:#182448;--cyan:#54eaff;--purple:#a78bfa;--text:#f4f7ff;--muted:#a9b6d3;--line:#2a3965}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2854 0,transparent 38%),var(--bg);color:var(--text);font:15px Arial,sans-serif;min-height:100vh}
+header{padding:18px 14px 13px;text-align:center;border-bottom:1px solid var(--line);background:#080d20ed;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:1000;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 18px #28cfff66}.tag{color:var(--muted);font-size:11px;margin-top:5px;letter-spacing:1.5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;position:sticky;top:72px;z-index:4;background:#080d20f2}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:11px 6px;font-weight:800;font-size:12px}
+nav button.active,.primary{background:linear-gradient(135deg,#1ccfe2,#8768ff);color:#071326;border:0}
+main{padding:8px 13px 35px;max-width:850px;margin:auto}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#14274b,#30245b);border:1px solid #43568d;border-radius:20px;padding:21px 17px;margin:8px 0 16px}
+.hero h1{font-size:26px;margin:0 0 8px}.hero p{color:#c6d4f3;line-height:1.5;margin:0 0 15px}
+h2{font-size:19px;margin:20px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.tileicon{font-size:26px;margin-bottom:9px}.card strong{display:block;margin-bottom:5px}.card p{font-size:12px;color:var(--muted);line-height:1.4;margin:0 0 10px}
+button{cursor:pointer}button:active{transform:scale(.98)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1;min-width:90px}
+input,textarea{width:100%;background:#080f26;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:14px Arial;margin:7px 0 12px}
+textarea{min-height:240px;resize:vertical;font:12px/1.5 monospace}
+label{font-size:13px;color:#cbd7f1;font-weight:700}
+.gameitem{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 0;border-bottom:1px solid var(--line)}.gameitem .info{flex:1;min-width:0}.gameitem small{color:var(--muted);display:block;overflow-wrap:anywhere;margin-top:4px}.gameitem button{padding:8px;border-radius:9px;border:1px solid var(--line);background:#202d55;color:white}
+#preview{width:100%;height:55vh;background:white;border:1px solid var(--line);border-radius:12px}
+.notice{padding:12px;border-radius:12px;background:#102c40;border:1px solid #236079;color:#c9f5ff;font-size:12px;line-height:1.5;margin:12px 0}
+footer{text-align:center;color:#7181a6;font-size:11px;padding:22px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🎮 GOPAL GAME HUB</div><div class="tag">CREATING GAMES. BUILDING DREAMS.</div></header>
+<nav>
+<button class="active" data-page="home">🏠 Home</button>
+<button data-page="create">✨ Create</button>
+<button data-page="editor">🛠 Editor</button>
+<button data-page="library">📚 My Games</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>Your Gaming Universe</h1><p>Create games, edit HTML projects, preview your work and keep your collection together — all in one hub.</p><button class="btn primary" onclick="showPage('create')">＋ CREATE A GAME</button></div>
+<h2>Studio tools</h2>
+<div class="grid">
+<div class="card" onclick="showPage('create')"><div class="tileicon">✨</div><strong>Create Game</strong><p>Start a new mini-game from ready templates.</p></div>
+<div class="card" onclick="showPage('editor')"><div class="tileicon">🛠️</div><strong>Game Editor</strong><p>Edit HTML, CSS and JavaScript code.</p></div>
+<div class="card" onclick="showPage('library')"><div class="tileicon">🎮</div><strong>My Games</strong><p>Open, edit, play or delete saved projects.</p></div>
+<div class="card" onclick="showPage('library')"><div class="tileicon">📚</div><strong>Game Library</strong><p>Import HTML games from your phone.</p></div>
+</div>
+<h2>Featured game</h2><div class="card"><div class="tileicon">🏐</div><strong>Volley Shield 3D</strong><p>Import your Volley Shield 3D HTML file into this hub to keep it with your projects.</p><button class="btn" onclick="showPage('library')">Add my game</button></div>
+<div class="notice">Projects are saved in this app's local browser storage on this device. Export backups regularly so you don't lose your work if app data is cleared.</div>
+</section>
+
+<section id="create" class="page">
+<h2>✨ Create a new game</h2><p class="muted">Choose a template and give your game a name. You can edit the source after creating it.</p>
+<label for="newName">Game name</label><input id="newName" value="My First Game" maxlength="50">
+<div class="grid">
+<div class="card"><div class="tileicon">👆</div><strong>Tap Counter</strong><p>Tap to increase your score.</p><button class="btn primary" onclick="createStarter('tap')">Use template</button></div>
+<div class="card"><div class="tileicon">🔢</div><strong>Number Guess</strong><p>Guess a number from 1 to 10.</p><button class="btn primary" onclick="createStarter('guess')">Use template</button></div>
+<div class="card"><div class="tileicon">⚡</div><strong>Reaction Test</strong><p>Test your reaction speed.</p><button class="btn primary" onclick="createStarter('reaction')">Use template</button></div>
+<div class="card"><div class="tileicon">🧩</div><strong>Blank Project</strong><p>Start with a clean HTML page.</p><button class="btn primary" onclick="createStarter('blank')">Use template</button></div>
+</div>
+</section>
+
+<section id="editor" class="page">
+<h2>🛠️ Game Editor</h2><p class="muted">Open a saved project or create one first. Edit its HTML, CSS and JavaScript below.</p>
+<label for="editName">Project name</label><input id="editName" placeholder="Game name">
+<label for="code">HTML code</label><textarea id="code" spellcheck="false" placeholder="Your game's HTML code will appear here."></textarea>
+<div class="actions"><button class="btn primary" onclick="saveCurrent()">💾 Save</button><button class="btn" onclick="previewCode()">▶ Preview</button><button class="btn" onclick="exportCurrent()">⬇ Export HTML</button></div>
+<h2>Preview</h2><iframe id="preview" sandbox="allow-scripts allow-forms" title="Game preview"></iframe>
+<div class="notice">The preview is sandboxed. Imported code should be from sources you trust. Games needing external files or special device permissions may require extra setup.</div>
+</section>
+
+<section id="library" class="page">
+<h2>📚 Game Library</h2><p class="muted">Import an existing HTML game from your phone, or manage saved projects below.</p>
+<label for="fileInput">Import HTML game</label><input id="fileInput" type="file" accept=".html,.htm,text/html">
+<div class="actions"><button class="btn primary" onclick="importHTML()">＋ Import selected HTML</button><button class="btn" onclick="exportBackup()">Export backup</button></div>
+<h2>My Games</h2><div id="gamesList"></div>
+<div class="notice">This hub can open HTML games. Installing a separate Android APK is a different Android system process. This app does not silently install APK files or create native APKs.</div>
+</section>
+</main>
+<footer>GOPAL GAME HUB · BY GOPAL GAMER</footer>
+<script>
+const KEY='gopal_game_hub_projects_v1';let games=loadGames(),currentId=null;
+function loadGames(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(games));return true}catch(e){alert('Storage is full. Export a backup and remove unused projects.');return false}}
+function uid(){return 'g'+Date.now()+Math.random().toString(16).slice(2,7)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='library')renderGames();if(id==='editor'&&!currentId&&games.length)openEditor(games[0].id);window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function base(title,body,script=''){return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{font-family:Arial;text-align:center;background:#101a35;color:white;padding:25px}button{padding:14px 22px;border:0;border-radius:12px;background:#54eaff;font-weight:bold;font-size:17px}h1{color:#54eaff}input{padding:10px}</style></head><body>'+body+(script?'<script>'+script+'<\/script>':'')+'</body></html>'}
+function template(type){
+if(type==='tap')return base('Tap Counter','<h1>Tap Counter</h1><p>Score: <b id="score">0</b></p><button onclick="add()">TAP ME!</button>','let score=0;function add(){score++;document.getElementById("score").textContent=score}');
+if(type==='guess')return base('Number Guess','<h1>Number Guess</h1><p>Guess a number from 1 to 10</p><input id="guess" type="number" min="1" max="10"><button onclick="check()">Guess</button><p id="message"></p>','let answer=Math.ceil(Math.random()*10);function check(){document.getElementById("message").textContent=Number(document.getElementById("guess").value)===answer?"Correct! You win!":"Try again!"}');
+if(type==='reaction')return base('Reaction Test','<h1>Reaction Test</h1><p id="message">Press start, then wait for GO!</p><button id="go" onclick="start()">START</button>','let timer;function start(){let b=document.getElementById("go"),m=document.getElementById("message");b.disabled=true;m.textContent="Wait...";timer=setTimeout(()=>{let t=Date.now();b.textContent="TAP NOW";b.style.background="#55ee88";b.disabled=false;b.onclick=()=>{m.textContent="Your reaction: "+(Date.now()-t)+" ms";b.textContent="TRY AGAIN";b.style.background="#54eaff";b.onclick=start}},1000+Math.random()*2500)}');
+return base('My New Game','<h1>My New Game</h1><p>Made with GOPAL GAME HUB.</p><button onclick="alert(&quot;Let the game begin!&quot;)">PLAY</button>');
+}
+function createStarter(type){let name=(document.getElementById('newName').value||'My Game').trim();let g={id:uid(),name,code:template(type),updated:Date.now()};games.unshift(g);if(!persist())return;openEditor(g.id);showPage('editor')}
+function openEditor(id){let g=games.find(x=>x.id===id);if(!g)return;currentId=id;document.getElementById('editName').value=g.name;document.getElementById('code').value=g.code;previewCode()}
+function saveCurrent(){let g=games.find(x=>x.id===currentId);if(!g){alert('Create or import a project first.');return}g.name=(document.getElementById('editName').value||'Untitled Game').trim();g.code=document.getElementById('code').value;g.updated=Date.now();if(persist()){alert('Project saved on this device.');renderGames()}}
+function previewCode(){document.getElementById('preview').srcdoc=document.getElementById('code').value}
+function downloadBlob(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function exportCurrent(){let name=(document.getElementById('editName').value||'my-game').replace(/[^a-z0-9-_]/gi,'-');downloadBlob(new Blob([document.getElementById('code').value],{type:'text/html'}),name+'.html')}
+function renderGames(){
+  let box=document.getElementById('gamesList');
+  if(!games.length){box.innerHTML='<p class="muted">No saved games yet. Create a game or import an HTML file.</p>';return}
+  box.innerHTML='';
+  games.forEach(g=>{
+    const row=document.createElement('div'); row.className='gameitem';
+    const info=document.createElement('div'); info.className='info';
+    const title=document.createElement('b'); title.textContent=g.name;
+    const small=document.createElement('small'); small.textContent='Updated '+new Date(g.updated).toLocaleDateString();
+    info.append(title,small);
+    const edit=document.createElement('button'); edit.textContent='Edit'; edit.addEventListener('click',()=>editGame(g.id));
+    const play=document.createElement('button'); play.textContent='Play'; play.addEventListener('click',()=>playGame(g.id));
+    const del=document.createElement('button'); del.textContent='Delete'; del.addEventListener('click',()=>deleteGame(g.id));
+    row.append(info,edit,play,del); box.appendChild(row);
+  });
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editGame(id){openEditor(id);showPage('editor')}
+function playGame(id){openEditor(id);showPage('editor');previewCode()}
+function deleteGame(id){if(!confirm('Delete this project?'))return;games=games.filter(g=>g.id!==id);if(currentId===id)currentId=null;persist();renderGames()}
+function importHTML(){let f=document.getElementById('fileInput').files[0];if(!f){alert('First choose an HTML file.');return}if(f.size>3*1024*1024){alert('Choose a file smaller than 3 MB.');return}let r=new FileReader();r.onload=()=>{games.unshift({id:uid(),name:f.name.replace(/\.html?$/i,'')||'Imported Game',code:String(r.result),updated:Date.now()});if(persist()){document.getElementById('fileInput').value='';renderGames();alert('HTML game imported!')}};r.readAsText(f)}
+function exportBackup(){downloadBlob(new Blob([JSON.stringify(games,null,2)],{type:'application/json'}),'gopal-game-hub-backup.json')}
+renderGames();
+</script>
+</body>
+</html>
